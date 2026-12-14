@@ -4,7 +4,7 @@ import { previewMode } from '@/lib/env'
 
 const steps = [
   { icon: Database, title: 'Create a Supabase project', body: 'supabase.com → New project. Free tier is enough to start.' },
-  { icon: Rocket, title: 'Run the migration', body: 'SQL Editor → paste supabase/migrations/20261214000000_init.sql → Run. It creates every table, Row Level Security policy and the private “assets” storage bucket.' },
+  { icon: Rocket, title: 'Run the migration', body: 'SQL Editor → run the files in supabase/migrations/ in order. It creates every table, Row Level Security policy and the private “assets” storage bucket.' },
   { icon: KeyRound, title: 'Add two environment variables', body: 'In Vercel → Project → Settings → Environment Variables add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (Project Settings → API in Supabase), then redeploy.' },
 ]
 

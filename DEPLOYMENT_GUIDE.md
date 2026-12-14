@@ -5,10 +5,11 @@ Target: **GitHub → Vercel (auto-deploy on push) + Supabase (Postgres, Auth, St
 ## 1. Supabase
 
 1. Create a project at <https://supabase.com> (region: Mumbai `ap-south-1` is closest to Vadodara).
-2. **SQL Editor → New query**, then paste the whole of `supabase/migrations/20261214000000_init.sql` and run it. It creates:
+2. **SQL Editor → New query**, then run the files in `supabase/migrations/` **in filename order**: `20261214000000_init.sql` first, then `20261214000100_harden_functions.sql`. Together they create:
    - all tables, constraints, triggers and RLS policies
    - the private `assets` storage bucket and its policies
    - the `create_workspace` and `add_workspace_member` RPCs
+   - locked-down function permissions: trigger functions can't be called through the API, and the security helpers are signed-in only
 3. **Authentication → URL Configuration:**
    - **Site URL:** your production URL, e.g. `https://lmp-social-studio.vercel.app` (or your custom domain)
    - **Redirect URLs:** add `https://<your-domain>/**`, plus `http://localhost:5173/**` for local work

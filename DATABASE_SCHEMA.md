@@ -1,6 +1,6 @@
 # Database Schema & Security
 
-The migration lives at `supabase/migrations/20261214000000_init.sql`. It was validated on PostgreSQL 16 against stubs of Supabase's `auth` and `storage` schemas, together with an RLS test suite (see *Verification* below).
+The schema is defined in `supabase/migrations/20261214000000_init.sql`, with function hardening in `20261214000100_harden_functions.sql`. It was validated on PostgreSQL 16 against stubs of Supabase's `auth` and `storage` schemas, together with an RLS test suite (see *Verification* below).
 
 ## Entity map
 
