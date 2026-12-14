@@ -11,3 +11,4 @@ dist-ssr
 coverage
 supabase/.temp
 supabase/.branches
+*.tsbuildinfo
