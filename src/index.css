@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+/* -------------------------------------------------------------------------
+   LMP Social Studio design tokens (light-first)
+   Product chrome uses the LMP palette. Brand workspaces override --brand-*
+   at runtime so TBC keeps its own ink/pink identity inside its context.
+   ------------------------------------------------------------------------- */
+@theme {
+  --color-ivory: #F7F5F1;
+  --color-paper: #FFFFFF;
+  --color-terracotta: #C77F72;
+  --color-terracotta-deep: #A9604F;
+  --color-terracotta-soft: #F4E6E2;
+  --color-navy: #183B78;
+  --color-navy-soft: #E6ECF6;
+  --color-ink: #25282D;
+  --color-muted: #777777;
+  /* AA-safe secondary text on ivory/white (#777 is 4.2:1 on ivory) */
+  --color-subtle: #5E6168;
+  --color-line: #E9E3DC;
+  --color-line-strong: #D9D0C6;
+  --color-sand: #EFEAE3;
+
+  /* status (reserved: never reused as series colours) */
+  --color-ok: #2E7D4F;
+  --color-ok-soft: #E3F2E8;
+  --color-warn: #9A6A00;
+  --color-warn-soft: #FBF0D6;
+  --color-danger: #B3261E;
+  --color-danger-soft: #FBE5E3;
+
+  /* chart series (validated: lightness band, chroma, CVD, contrast) */
+  --color-series-lmp: #2B56A6;
+  --color-series-tbc: #C8516D;
+
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --radius-card: 18px;
+  --shadow-soft: 0 1px 0 rgba(37, 40, 45, 0.04), 0 8px 24px -12px rgba(37, 40, 45, 0.12);
+  --shadow-lift: 0 2px 0 rgba(37, 40, 45, 0.04), 0 18px 40px -18px rgba(37, 40, 45, 0.28);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --brand: #C77F72;
+  --brand-ink: #25282D;
+  --brand-soft: #F4E6E2;
+  color-scheme: light;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-ivory text-ink font-sans antialiased;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: color-mix(in srgb, var(--brand) 28%, transparent); }
+
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.font-display { letter-spacing: -0.01em; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.card {
+  @apply bg-paper border border-line rounded-[var(--radius-card)];
+  box-shadow: var(--shadow-soft);
+}
+
+.eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle;
+}
+
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+
+/* paper grain for TBC surfaces (pure CSS, no image request) */
+.grain {
+  background-image:
+    radial-gradient(rgba(0,0,0,0.035) 1px, transparent 1px),
+    radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
